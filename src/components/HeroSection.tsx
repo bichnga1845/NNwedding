@@ -50,7 +50,7 @@ export const HeroSection: React.FC = () => {
         // Hình nền cưới cỡ lớn chìm kết hợp overlay tối màu sang trọng
         backgroundImage: 'linear-gradient(rgba(40, 37, 33, 0.45), rgba(40, 37, 33, 0.45)), url("/images/hero-bg.jpg")',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'center 18%', // Tiêu điểm 18% chiều cao ảnh để luôn thấy mặt cô dâu chú rể trên di động
         backgroundAttachment: 'scroll',
       }}
     >

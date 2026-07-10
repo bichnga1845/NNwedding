@@ -16,8 +16,8 @@ export const weddingData = {
 
   brideFamily: {
     father: "NGUYỄN ĐÌNH PHÙNG",
-    mother: "NGUYỄN THỊ TỨC",
-    address: "THÔN 4B – XÃ EA HIAO – TỈNH ĐẮK LẮK",
+    mother: "NGUYỄN THỊ TUC",
+    address: "THÔN 4A – XÃ EA HIAO – TỈNH ĐẮK LẮK",
     birthOrder: "ÚT NỮ"
   },
 
@@ -38,7 +38,7 @@ export const weddingData = {
     weekday: "THỨ NĂM",
     lunarDate: "24 tháng 06 năm Bính Ngọ",
     venue: "TƯ GIA NHÀ GÁI",
-    address: "THÔN 4B – XÃ EA HIAO – TỈNH ĐẮK LẮK"
+    address: "THÔN 4A – XÃ EA HIAO – TỈNH ĐẮK LẮK"
   },
 
   groomIntimateParty: {
@@ -58,7 +58,7 @@ export const weddingData = {
     weekday: "THỨ TƯ",
     lunarDate: "23 tháng 06 năm Bính Ngọ",
     venue: "TƯ GIA NHÀ GÁI",
-    address: "THÔN 4B – XÃ EA HIAO – TỈNH ĐẮK LẮK"
+    address: "THÔN 4A – XÃ EA HIAO – TỈNH ĐẮK LẮK"
   },
 
   images: {

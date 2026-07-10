@@ -120,7 +120,7 @@ export const ProfileSection: React.FC = () => {
             className={prefersReducedMotion ? "" : "shimmer-sweep"}
             style={{
               width: '100%',
-              height: 'clamp(300px, 50vw, 480px)',
+              aspectRatio: '3/2', // Sử dụng tỉ lệ 3:2 chuẩn nghệ thuật tránh cắt xén quá mức
               borderRadius: 'var(--radius-md)',
               border: '2.5px solid var(--color-gold)',
               boxShadow: 'var(--shadow-medium)',
@@ -143,7 +143,7 @@ export const ProfileSection: React.FC = () => {
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
-                  objectPosition: 'center 20%', // Đảm bảo căn tỷ lệ khuôn mặt đẹp mắt
+                  objectPosition: 'center 15%', // Di chuyển tiêu điểm lên trên để nhìn rõ mặt
                   display: 'block'
                 }}
               />
