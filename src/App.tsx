@@ -26,78 +26,40 @@ function App() {
     isMusicPlayingRef.current = playing;
   };
 
-  // Dọn dẹp trình chơi nhạc khi component unmount
+  // Khởi động và tải trước nhạc nền (Preload) ngay khi trang vừa tải
   useEffect(() => {
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-    };
-  }, []);
-
-  // Bắt đầu phát nhạc sau khi khách click "XEM THIỆP"
-  const handleStartMusic = () => {
     const isMuted = sessionStorage.getItem('music_muted') === 'true';
-    setPlayingState(true); // Đánh dấu là nhạc đã bắt đầu chạy
-    if (isMuted) return;
+    if (!audioRef.current && !isMuted) {
+      const audio = new Audio(weddingData.music); // "/audio/nhac.m4a"
+      audio.loop = true;
+      audio.volume = 0.45;
+      audio.preload = 'auto'; // Cho phép trình duyệt tải trước nhạc
+      audioRef.current = audio;
 
-    // Khởi tạo Audio hoặc Video trực tiếp trong phạm vi click của người dùng để iOS/Android cho phép phát
-    if (!audioRef.current) {
-      const isMp4 = weddingData.music.endsWith('.mp4');
-      let media: HTMLAudioElement;
-
-      if (isMp4) {
-        // iOS Safari chặn phát tệp .mp4 trong thẻ Audio. Ta dùng thẻ Video ẩn và bật playsInline để phát nhạc nền.
-        const video = document.createElement('video');
-        video.src = weddingData.music;
-        video.loop = true;
-        video.volume = 0.45;
-        video.playsInline = true;
-        video.setAttribute('playsinline', 'true');
-        video.setAttribute('webkit-playsinline', 'true');
-        video.style.display = 'none';
-        document.body.appendChild(video);
-        media = video as unknown as HTMLAudioElement;
-      } else {
-        media = new Audio(weddingData.music);
-        media.loop = true;
-        media.volume = 0.45;
-      }
-      
-      audioRef.current = media;
-
-      // Cơ chế xử lý lỗi và chuyển nguồn nhạc dự phòng
+      // Xử lý lỗi và chuyển nguồn nhạc dự phòng
       const handleAudioError = () => {
-        console.warn("Lỗi hoặc trình duyệt không hỗ trợ tệp nhac.mp4. Đang tự động thử tệp dự phòng nhac.mp3...");
-        
-        // Khởi tạo tệp dự phòng nhac.mp3
+        console.warn("Lỗi tải tệp nhạc chính nhac.m4a. Đang thử nạp tệp dự phòng...");
         const fallback = new Audio('/audio/nhac.mp3');
         fallback.loop = true;
         fallback.volume = 0.45;
+        fallback.preload = 'auto';
 
-        // Lắng nghe lỗi tiếp theo của tệp fallback nhac.mp3
         const handleFallbackError = () => {
-          console.warn("Tệp nhạc dự phòng nhac.mp3 cũng bị lỗi. Đang chuyển sang tệp wedding-music.mp3...");
+          console.warn("Tệp nhạc dự phòng nhac.mp3 lỗi. Chuyển sang tệp mặc định...");
           const defaultFallback = new Audio('/audio/wedding-music.mp3');
           defaultFallback.loop = true;
           defaultFallback.volume = 0.45;
+          defaultFallback.preload = 'auto';
 
           defaultFallback.addEventListener('error', () => {
-            console.warn("Tất cả các nguồn nhạc nền đều không tải được. Trình phát nhạc sẽ tắt.");
             setPlayingState(false);
           });
 
           if (audioRef.current) {
             audioRef.current.pause();
             audioRef.current = defaultFallback;
-            
-            // Phát tiếp nếu trạng thái lúc đó là bật nhạc
-            const stillMuted = sessionStorage.getItem('music_muted') === 'true';
-            if (!stillMuted && isMusicPlayingRef.current) {
-              defaultFallback.play()
-                .then(() => setPlayingState(true))
-                .catch(() => setPlayingState(false));
+            if (isMusicPlayingRef.current) {
+              defaultFallback.play().catch(() => setPlayingState(false));
             }
           }
         };
@@ -107,27 +69,46 @@ function App() {
         if (audioRef.current) {
           audioRef.current.pause();
           audioRef.current = fallback;
-          
-          const stillMuted = sessionStorage.getItem('music_muted') === 'true';
-          if (!stillMuted && isMusicPlayingRef.current) {
-            fallback.play()
-              .then(() => setPlayingState(true))
-              .catch(() => setPlayingState(false));
+          if (isMusicPlayingRef.current) {
+            fallback.play().catch(() => setPlayingState(false));
           }
         }
       };
 
-      media.addEventListener('error', handleAudioError);
+      audio.addEventListener('error', handleAudioError);
     }
 
-    // Phát nhạc
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
+  // Bắt đầu phát nhạc sau khi khách click "MỞ THIỆP"
+  const handleStartMusic = () => {
+    const isMuted = sessionStorage.getItem('music_muted') === 'true';
+    setPlayingState(true); // Đánh dấu là nhạc đã kích hoạt phát
+    if (isMuted) return;
+
+    if (!audioRef.current) {
+      const audio = new Audio(weddingData.music);
+      audio.loop = true;
+      audio.volume = 0.45;
+      audio.preload = 'auto';
+      audioRef.current = audio;
+    }
+
+    // Phát nhạc ngay lập tức (được kích hoạt trực tiếp từ click handler)
     audioRef.current.play()
       .then(() => {
         setPlayingState(true);
       })
       .catch((err) => {
-        console.warn("Hệ thống di động chặn phát nhạc tự động:", err);
-        setPlayingState(false);
+        console.warn("Autoplay bị chặn hoặc đang nạp dữ liệu:", err);
+        // Trạng thái chơi nhạc vẫn giữ true để nút đĩa quay hoạt động, và âm thanh sẽ tự phát khi tải xong
+        setPlayingState(true); 
       });
   };
 

@@ -248,8 +248,7 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({ onOpen, on
         </div>
 
         {/* Form nhập tên khách mời & Nút Mở Thiệp nằm bên dưới phong bì giống mẫu */}
-        <form
-          onSubmit={handleOpenInvitation}
+        <div
           style={{
             width: '90%',
             maxWidth: '320px',
@@ -280,6 +279,11 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({ onOpen, on
             onChange={(e) => {
               setInputName(e.target.value);
               if (e.target.value.trim()) setValidationError('');
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                handleOpenInvitation();
+              }
             }}
             disabled={isOpen}
             placeholder="Nhập tên của bạn"
@@ -326,9 +330,10 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({ onOpen, on
             )}
           </div>
 
-          {/* Nút bấm viền vàng dẹt sang trọng giống mẫu */}
+          {/* Nút bấm trực tiếp nhận sự kiện Click của iOS Safari */}
           <button
-            type="submit"
+            type="button"
+            onClick={() => handleOpenInvitation()}
             disabled={isOpen}
             style={{
               backgroundColor: 'var(--color-cream)',
@@ -375,7 +380,20 @@ export const InvitationOpening: React.FC<InvitationOpeningProps> = ({ onOpen, on
           >
             Chạm để mở
           </span>
-        </form>
+
+          <span
+            style={{
+              fontSize: '0.6rem',
+              color: 'var(--color-gold)',
+              opacity: 0.75,
+              marginTop: '5px',
+              display: 'block',
+              lineHeight: '1.4'
+            }}
+          >
+            * Vui lòng bật âm lượng hoặc tắt chế độ im lặng trên điện thoại để nghe nhạc.
+          </span>
+        </div>
       </div>
     </div>
   );
