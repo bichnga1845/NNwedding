@@ -16,7 +16,7 @@ export const weddingData = {
 
   brideFamily: {
     father: "NGUYỄN ĐÌNH PHÙNG",
-    mother: "NGUYỄN THỊ TUC",
+    mother: "NGUYỄN THỊ TÚC",
     address: "THÔN 4A – XÃ EA HIAO – TỈNH ĐẮK LẮK",
     birthOrder: "ÚT NỮ"
   },

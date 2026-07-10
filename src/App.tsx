@@ -42,12 +42,30 @@ function App() {
     setPlayingState(true); // Đánh dấu là nhạc đã bắt đầu chạy
     if (isMuted) return;
 
-    // Khởi tạo Audio trực tiếp trong phạm vi click handler của người dùng để iOS/Android cho phép phát
+    // Khởi tạo Audio hoặc Video trực tiếp trong phạm vi click của người dùng để iOS/Android cho phép phát
     if (!audioRef.current) {
-      const audio = new Audio(weddingData.music); // "/audio/nhac.mp4"
-      audio.loop = true;
-      audio.volume = 0.45;
-      audioRef.current = audio;
+      const isMp4 = weddingData.music.endsWith('.mp4');
+      let media: HTMLAudioElement;
+
+      if (isMp4) {
+        // iOS Safari chặn phát tệp .mp4 trong thẻ Audio. Ta dùng thẻ Video ẩn và bật playsInline để phát nhạc nền.
+        const video = document.createElement('video');
+        video.src = weddingData.music;
+        video.loop = true;
+        video.volume = 0.45;
+        video.playsInline = true;
+        video.setAttribute('playsinline', 'true');
+        video.setAttribute('webkit-playsinline', 'true');
+        video.style.display = 'none';
+        document.body.appendChild(video);
+        media = video as unknown as HTMLAudioElement;
+      } else {
+        media = new Audio(weddingData.music);
+        media.loop = true;
+        media.volume = 0.45;
+      }
+      
+      audioRef.current = media;
 
       // Cơ chế xử lý lỗi và chuyển nguồn nhạc dự phòng
       const handleAudioError = () => {
@@ -99,7 +117,7 @@ function App() {
         }
       };
 
-      audio.addEventListener('error', handleAudioError);
+      media.addEventListener('error', handleAudioError);
     }
 
     // Phát nhạc
