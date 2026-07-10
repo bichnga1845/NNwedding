@@ -16,61 +16,40 @@ import { weddingData } from './data/wedding';
 function App() {
   const [isOpened, setIsOpened] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [musicSrc, setMusicSrc] = useState(weddingData.music); // "/audio/nhac.mp4"
   
   // Dùng ref để theo dõi trạng thái nhạc đồng bộ tức thời trong các callback bất đồng bộ
   const isMusicPlayingRef = useRef(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const setPlayingState = (playing: boolean) => {
     setIsMusicPlaying(playing);
     isMusicPlayingRef.current = playing;
   };
 
-  // Khởi động và tải trước nhạc nền dưới dạng video ẩn ngoài màn hình (Preload)
+  // Đồng bộ phát tiếp khi đổi nguồn (ví dụ khi bị lỗi codec tự động chuyển sang tệp fallback)
   useEffect(() => {
-    const isMuted = sessionStorage.getItem('music_muted') === 'true';
-    if (!audioRef.current && !isMuted) {
-      // iOS Safari chặn phát tệp .mp4 trong thẻ Audio, nhưng thẻ Video ẩn với display:none sẽ bị tự động dừng (suspend).
-      // Giải pháp: Sử dụng thẻ Video đặt ngoài vùng nhìn thấy (off-screen) của màn hình di động.
-      const video = document.createElement('video');
-      video.src = weddingData.music; // "/audio/nhac.mp4"
-      video.loop = true;
-      video.volume = 0.45;
-      video.preload = 'auto'; // Cho phép tải trước dữ liệu
-      video.playsInline = true;
-      video.setAttribute('playsinline', 'true');
-      video.setAttribute('webkit-playsinline', 'true');
-      
-      // CSS ẩn video ngoài khung hình nhưng vẫn giữ trong cây DOM để iOS không tắt nguồn phát
-      video.style.position = 'fixed';
-      video.style.top = '-100px';
-      video.style.left = '-100px';
-      video.style.width = '1px';
-      video.style.height = '1px';
-      video.style.opacity = '0.001';
-      video.style.pointerEvents = 'none';
-      
-      document.body.appendChild(video);
-      audioRef.current = video as unknown as HTMLAudioElement;
-
-      // Xử lý báo lỗi
-      const handleAudioError = (e: any) => {
-        console.warn("Lỗi tải tệp nhạc chính nhac.mp4. Điện thoại đang thử xử lý lại...", e);
-      };
-
-      video.addEventListener('error', handleAudioError);
+    if (videoRef.current && isMusicPlaying) {
+      videoRef.current.load();
+      videoRef.current.play().catch((err) => {
+        console.warn("Lỗi phát tệp nhạc dự phòng:", err);
+      });
     }
+  }, [musicSrc]);
 
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        if (audioRef.current.parentNode) {
-          audioRef.current.parentNode.removeChild(audioRef.current);
-        }
-        audioRef.current = null;
-      }
-    };
-  }, []);
+  // Xử lý khi nạp file nhạc bị lỗi codec hoặc 404
+  const handleVideoError = () => {
+    if (musicSrc === '/audio/nhac.mp4') {
+      console.warn("Lỗi tải tệp nhạc chính nhac.mp4. Thử fallback sang nhac.mp3...");
+      setMusicSrc('/audio/nhac.mp3');
+    } else if (musicSrc === '/audio/nhac.mp3') {
+      console.warn("Lỗi tải tệp nhac.mp3. Thử fallback sang wedding-music.mp3...");
+      setMusicSrc('/audio/wedding-music.mp3');
+    } else {
+      console.warn("Tất cả các nguồn nhạc nền đều không tải được.");
+      setPlayingState(false);
+    }
+  };
 
   // Bắt đầu phát nhạc sau khi khách click "MỞ THIỆP"
   const handleStartMusic = () => {
@@ -78,57 +57,35 @@ function App() {
     setPlayingState(true); // Đánh dấu là nhạc đã kích hoạt phát
     if (isMuted) return;
 
-    if (!audioRef.current) {
-      const video = document.createElement('video');
-      video.src = weddingData.music;
-      video.loop = true;
-      video.volume = 0.45;
-      video.preload = 'auto';
-      video.playsInline = true;
-      video.setAttribute('playsinline', 'true');
-      video.setAttribute('webkit-playsinline', 'true');
-      video.style.position = 'fixed';
-      video.style.top = '-100px';
-      video.style.left = '-100px';
-      video.style.width = '1px';
-      video.style.height = '1px';
-      video.style.opacity = '0.001';
-      video.style.pointerEvents = 'none';
-      document.body.appendChild(video);
-      audioRef.current = video as unknown as HTMLAudioElement;
+    if (videoRef.current) {
+      videoRef.current.play()
+        .then(() => {
+          setPlayingState(true);
+        })
+        .catch((err) => {
+          console.warn("Autoplay bị chặn hoặc đang nạp dữ liệu từ mạng:", err);
+          // Trạng thái chơi nhạc vẫn giữ true để đĩa CD quay hoạt động, nhạc sẽ tự phát khi tải xong
+          setPlayingState(true); 
+        });
     }
-
-    // Phát nhạc ngay lập tức (được kích hoạt trực tiếp từ click handler đồng bộ)
-    audioRef.current.play()
-      .then(() => {
-        setPlayingState(true);
-      })
-      .catch((err) => {
-        console.warn("Autoplay bị chặn hoặc đang nạp dữ liệu:", err);
-        // Trạng thái chơi nhạc vẫn giữ true để nút đĩa quay hoạt động, và âm thanh sẽ tự phát khi tải xong
-        setPlayingState(true); 
-      });
   };
 
-  // Bật/tắt nhạc bằng nút nổi
+  // Bật/tắt nhạc bằng nút nổi CD
   const handleToggleMusic = () => {
-    if (!audioRef.current) {
-      handleStartMusic();
-      return;
-    }
+    if (!videoRef.current) return;
 
     if (isMusicPlaying) {
-      audioRef.current.pause();
+      videoRef.current.pause();
       setPlayingState(false);
       sessionStorage.setItem('music_muted', 'true');
     } else {
-      audioRef.current.play()
+      videoRef.current.play()
         .then(() => {
           setPlayingState(true);
           sessionStorage.setItem('music_muted', 'false');
         })
         .catch((err) => {
-          console.warn("Không thể phát nhạc nền:", err);
+          console.warn("Không thể bật nhạc nền:", err);
           setPlayingState(false);
         });
     }
@@ -136,6 +93,33 @@ function App() {
 
   return (
     <div className="main-container">
+      {/* 
+        Phần tử video ẩn dùng để nạp nhạc nền MP4.
+        Yêu cầu quan trọng của iOS Safari:
+        - Phải có playsInline và kích thước thực tế lớn hơn 0 (ví dụ 320x180) và nằm trong viewport hoạt động.
+        - Không dùng display: none (sẽ bị Safari ngắt phát để tiết kiệm năng lượng).
+        - Ta đưa video về vị trí chính giữa màn hình (fixed), thu nhỏ cực đại bằng opacity, đặt z-index dưới cùng và vô hiệu hóa tương tác click.
+      */}
+      <video
+        ref={videoRef}
+        src={musicSrc}
+        loop
+        playsInline
+        preload="auto"
+        onError={handleVideoError}
+        style={{
+          position: 'fixed',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: '320px',
+          height: '180px',
+          opacity: 0.001,
+          zIndex: -9999,
+          pointerEvents: 'none'
+        }}
+      />
+
       {/* Thanh cuộn tiến độ ở đầu trang */}
       {isOpened && <ScrollProgress />}
 
