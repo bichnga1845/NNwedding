@@ -26,61 +26,47 @@ function App() {
     isMusicPlayingRef.current = playing;
   };
 
-  // Khởi động và tải trước nhạc nền (Preload) ngay khi trang vừa tải
+  // Khởi động và tải trước nhạc nền dưới dạng video ẩn ngoài màn hình (Preload)
   useEffect(() => {
     const isMuted = sessionStorage.getItem('music_muted') === 'true';
     if (!audioRef.current && !isMuted) {
-      const audio = new Audio(weddingData.music); // "/audio/nhac.m4a"
-      audio.loop = true;
-      audio.volume = 0.45;
-      audio.preload = 'auto'; // Cho phép trình duyệt tải trước nhạc
-      audioRef.current = audio;
+      // iOS Safari chặn phát tệp .mp4 trong thẻ Audio, nhưng thẻ Video ẩn với display:none sẽ bị tự động dừng (suspend).
+      // Giải pháp: Sử dụng thẻ Video đặt ngoài vùng nhìn thấy (off-screen) của màn hình di động.
+      const video = document.createElement('video');
+      video.src = weddingData.music; // "/audio/nhac.mp4"
+      video.loop = true;
+      video.volume = 0.45;
+      video.preload = 'auto'; // Cho phép tải trước dữ liệu
+      video.playsInline = true;
+      video.setAttribute('playsinline', 'true');
+      video.setAttribute('webkit-playsinline', 'true');
+      
+      // CSS ẩn video ngoài khung hình nhưng vẫn giữ trong cây DOM để iOS không tắt nguồn phát
+      video.style.position = 'fixed';
+      video.style.top = '-100px';
+      video.style.left = '-100px';
+      video.style.width = '1px';
+      video.style.height = '1px';
+      video.style.opacity = '0.001';
+      video.style.pointerEvents = 'none';
+      
+      document.body.appendChild(video);
+      audioRef.current = video as unknown as HTMLAudioElement;
 
-      // Xử lý lỗi và chuyển nguồn nhạc dự phòng
-      const handleAudioError = () => {
-        console.warn("Lỗi tải tệp nhạc chính nhac.m4a. Đang thử nạp tệp dự phòng...");
-        const fallback = new Audio('/audio/nhac.mp3');
-        fallback.loop = true;
-        fallback.volume = 0.45;
-        fallback.preload = 'auto';
-
-        const handleFallbackError = () => {
-          console.warn("Tệp nhạc dự phòng nhac.mp3 lỗi. Chuyển sang tệp mặc định...");
-          const defaultFallback = new Audio('/audio/wedding-music.mp3');
-          defaultFallback.loop = true;
-          defaultFallback.volume = 0.45;
-          defaultFallback.preload = 'auto';
-
-          defaultFallback.addEventListener('error', () => {
-            setPlayingState(false);
-          });
-
-          if (audioRef.current) {
-            audioRef.current.pause();
-            audioRef.current = defaultFallback;
-            if (isMusicPlayingRef.current) {
-              defaultFallback.play().catch(() => setPlayingState(false));
-            }
-          }
-        };
-
-        fallback.addEventListener('error', handleFallbackError);
-
-        if (audioRef.current) {
-          audioRef.current.pause();
-          audioRef.current = fallback;
-          if (isMusicPlayingRef.current) {
-            fallback.play().catch(() => setPlayingState(false));
-          }
-        }
+      // Xử lý báo lỗi
+      const handleAudioError = (e: any) => {
+        console.warn("Lỗi tải tệp nhạc chính nhac.mp4. Điện thoại đang thử xử lý lại...", e);
       };
 
-      audio.addEventListener('error', handleAudioError);
+      video.addEventListener('error', handleAudioError);
     }
 
     return () => {
       if (audioRef.current) {
         audioRef.current.pause();
+        if (audioRef.current.parentNode) {
+          audioRef.current.parentNode.removeChild(audioRef.current);
+        }
         audioRef.current = null;
       }
     };
@@ -93,14 +79,26 @@ function App() {
     if (isMuted) return;
 
     if (!audioRef.current) {
-      const audio = new Audio(weddingData.music);
-      audio.loop = true;
-      audio.volume = 0.45;
-      audio.preload = 'auto';
-      audioRef.current = audio;
+      const video = document.createElement('video');
+      video.src = weddingData.music;
+      video.loop = true;
+      video.volume = 0.45;
+      video.preload = 'auto';
+      video.playsInline = true;
+      video.setAttribute('playsinline', 'true');
+      video.setAttribute('webkit-playsinline', 'true');
+      video.style.position = 'fixed';
+      video.style.top = '-100px';
+      video.style.left = '-100px';
+      video.style.width = '1px';
+      video.style.height = '1px';
+      video.style.opacity = '0.001';
+      video.style.pointerEvents = 'none';
+      document.body.appendChild(video);
+      audioRef.current = video as unknown as HTMLAudioElement;
     }
 
-    // Phát nhạc ngay lập tức (được kích hoạt trực tiếp từ click handler)
+    // Phát nhạc ngay lập tức (được kích hoạt trực tiếp từ click handler đồng bộ)
     audioRef.current.play()
       .then(() => {
         setPlayingState(true);
