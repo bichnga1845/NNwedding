@@ -1,15 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { ScrollProgress } from './components/ScrollProgress';
 import { PetalEffect } from './components/PetalEffect';
 import { InvitationOpening } from './components/InvitationOpening';
-import { HeroSection } from './components/HeroSection';
-import { ProfileSection } from './components/ProfileSection';
-import { FamilySection } from './components/FamilySection';
-import { MainInvitation } from './components/MainInvitation';
-import { EventGrid } from './components/EventGrid';
-import { CoupleGallery } from './components/CoupleGallery';
-import { CountdownSection } from './components/CountdownSection';
-import { ClosingSection } from './components/ClosingSection';
+import { InvitationCard } from './components/InvitationCard';
 import { MusicPlayer } from './components/MusicPlayer';
 import { weddingData } from './data/wedding';
 
@@ -120,9 +112,6 @@ function App() {
         }}
       />
 
-      {/* Thanh cuộn tiến độ ở đầu trang */}
-      {isOpened && <ScrollProgress />}
-
       {/* Hiệu ứng cánh hoa bay chậm rãi trên trang thiệp chính */}
       {isOpened && <PetalEffect />}
 
@@ -137,14 +126,8 @@ function App() {
       {/* Toàn bộ nội dung thiệp cưới chính */}
       {isOpened && (
         <main>
-          <HeroSection />
-          <ProfileSection />
-          <FamilySection />
-          <MainInvitation />
-          <EventGrid />
-          <CoupleGallery />
-          <CountdownSection />
-          <ClosingSection />
+          {/* Tấm thiệp dẹt đơn giản sang trọng giống hình mẫu của nhà trai */}
+          <InvitationCard />
           
           {/* Nút điều khiển trình nhạc nổi góc phải dưới */}
           <MusicPlayer isPlaying={isMusicPlaying} onToggle={handleToggleMusic} />
