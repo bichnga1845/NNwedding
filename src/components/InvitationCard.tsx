@@ -2,24 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useGuestName } from '../hooks/useGuestName';
 
-// Ly rượu chúc mừng dùng cho Tiệc thân mật
-const WineGlassesLineArt: React.FC<{ style?: React.CSSProperties }> = ({ style }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 100 60"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    style={style}
-  >
-    <path d="M36,44 L44,44 M40,44 L40,32 M32,16 L48,16 L42,32 L34,32 Z" />
-    <path d="M34,22 L46,22" strokeWidth="0.8" strokeDasharray="2,2" />
-    <path d="M64,44 L56,44 M60,44 L60,32 M68,16 L52,16 L58,32 L66,32 Z" />
-    <path d="M66,22 L54,22" strokeWidth="0.8" strokeDasharray="2,2" />
-    <path d="M50,11 L50,15 M48,13 L52,13" strokeWidth="1" />
-  </svg>
-);
 
 // Nhẫn cưới chéo dùng cho Lễ cưới
 const RingsLineArt: React.FC<{ style?: React.CSSProperties }> = ({ style }) => (
@@ -150,11 +132,14 @@ export const InvitationCard: React.FC = () => {
 
         {/* Lời ngỏ mời cưới vui nhộn */}
         <div style={{ textAlign: 'center', padding: '0 5px', width: '100%', zIndex: 3 }}>
-          <p style={{ fontSize: '0.8rem', color: 'var(--color-dark)', margin: '0 0 4px 0', fontFamily: 'var(--font-sans)', lineHeight: 1.4 }}>
-            Sau nhiều năm cân nhắc và đắn đo,
+          <p style={{ fontSize: '0.82rem', color: 'var(--color-dark)', margin: '0 0 2px 0', fontFamily: 'var(--font-sans)', fontWeight: 600 }}>
+            📦 Đơn hàng đặc biệt nhất năm:
+          </p>
+          <p style={{ fontSize: '0.8rem', color: 'var(--color-dark)', margin: '0 0 2px 0', fontFamily: 'var(--font-sans)', lineHeight: 1.4 }}>
+            Bao năm làm tráp cưới cho thiên hạ,
           </p>
           <p style={{ fontSize: '0.8rem', color: 'var(--color-dark)', margin: '0 0 10px 0', fontFamily: 'var(--font-sans)', lineHeight: 1.4 }}>
-            mình quyết định chốt đơn lấy vợ! 😂
+            cuối cùng cũng tới lượt mình "lên đơn". 😆
           </p>
           <p style={{ fontSize: '0.82rem', color: 'var(--color-blue-gray)', margin: '0 0 4px 0', fontFamily: 'var(--font-sans)' }}>
             Vì vậy, mình trân trọng kính mời
@@ -178,135 +163,91 @@ export const InvitationCard: React.FC = () => {
           </p>
         </div>
 
-        {/* Cặp ảnh Polaroid dán băng dính nghiêng nghệ thuật (Thay thế bằng 2 ảnh VNL_3941 và VNL_4354 to hơn và căn chỉnh hoàn hảo) */}
+        {/* Khung ảnh cô dâu chú rể đã tách nền nghệ thuật nổi bật */}
         <div
           style={{
             display: 'flex',
             justifyContent: 'center',
-            gap: '10px',
+            alignItems: 'flex-end',
             width: '100%',
             position: 'relative',
-            height: '170px', // Tăng nhẹ chiều cao để ảnh hiển thị to hơn rõ nét hơn
-            alignItems: 'center',
-            zIndex: 3
+            height: '175px', // Tăng kích thước ảnh để nhìn siêu rõ nét
+            zIndex: 3,
+            marginBottom: '4px'
           }}
         >
-          {/* Polaroid 1 (Nghiêng trái - VNL_3941) */}
-          <motion.div
-            whileHover={{ scale: 1.06, rotate: 0, zIndex: 10 }}
+          {/* Vòng nguyệt quế / vòng tròn chìm phía sau các ảnh tách nền tạo tính nghệ thuật */}
+          <div
             style={{
-              width: '132px', // Tăng chiều rộng để ảnh to rõ hơn
-              backgroundColor: '#fff',
-              padding: '6px 6px 22px 6px',
-              boxShadow: '0 6px 15px rgba(40, 37, 33, 0.1)',
-              border: '1px solid rgba(0,0,0,0.04)',
-              transform: 'rotate(-3deg) translateY(2px)',
-              transition: 'transform 0.3s ease, z-index 0.3s ease',
-              position: 'relative',
+              position: 'absolute',
+              bottom: '15px',
+              width: '135px',
+              height: '135px',
+              borderRadius: '50%',
+              border: '1.2px dashed rgba(201, 162, 87, 0.25)',
+              backgroundColor: 'rgba(201, 162, 87, 0.015)',
+              zIndex: 1
+            }}
+          />
+
+          {/* Ảnh tách nền 1 (VNL_3941 - Bên Trái) */}
+          <motion.div
+            whileHover={{ scale: 1.05, y: -4 }}
+            transition={{ duration: 0.3 }}
+            style={{
+              width: '135px', // To đẹp rõ nét
+              zIndex: 2,
+              transform: 'translateX(12px)',
+              filter: 'drop-shadow(0 8px 16px rgba(40, 37, 33, 0.14))',
               cursor: 'pointer'
             }}
           >
-            <div
-              style={{
-                position: 'absolute',
-                top: '-7px',
-                left: '50%',
-                transform: 'translateX(-50%) rotate(-12deg)',
-                width: '42px',
-                height: '11px',
-                background: 'rgba(216, 210, 195, 0.45)',
-                borderLeft: '1px dashed rgba(0,0,0,0.05)',
-                borderRight: '1px dashed rgba(0,0,0,0.05)'
-              }}
-            />
             <img
-              src="/images/both/trắng/VNL_3941.JPG"
+              src="/images/both/trắng/VNL_3941_nobg.png"
               alt="Ảnh cưới 1"
-              style={{ width: '100%', height: '122px', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }} // Căn lề đứng 15% để tránh cắt mặt
+              style={{ width: '100%', height: 'auto', maxHeight: '165px', objectFit: 'contain', display: 'block' }}
             />
           </motion.div>
 
-          {/* Polaroid 2 (Nghiêng phải - VNL_4354) */}
+          {/* Ảnh tách nền 2 (VNL_4354 - Bên Phải) */}
           <motion.div
-            whileHover={{ scale: 1.06, rotate: 0, zIndex: 10 }}
+            whileHover={{ scale: 1.05, y: -4 }}
+            transition={{ duration: 0.3 }}
             style={{
-              width: '132px', // Tăng chiều rộng để ảnh to rõ hơn
-              backgroundColor: '#fff',
-              padding: '6px 6px 22px 6px',
-              boxShadow: '0 6px 15px rgba(40, 37, 33, 0.1)',
-              border: '1px solid rgba(0,0,0,0.04)',
-              transform: 'rotate(3deg) translateY(-2px)',
-              transition: 'transform 0.3s ease, z-index 0.3s ease',
-              position: 'relative',
+              width: '135px', // To đẹp rõ nét
+              zIndex: 3,
+              transform: 'translateX(-12px)',
+              filter: 'drop-shadow(0 8px 16px rgba(40, 37, 33, 0.14))',
               cursor: 'pointer'
             }}
           >
-            <div
-              style={{
-                position: 'absolute',
-                top: '-7px',
-                left: '50%',
-                transform: 'translateX(-50%) rotate(8deg)',
-                width: '42px',
-                height: '11px',
-                background: 'rgba(216, 210, 195, 0.45)',
-                borderLeft: '1px dashed rgba(0,0,0,0.05)',
-                borderRight: '1px dashed rgba(0,0,0,0.05)'
-              }}
-            />
             <img
-              src="/images/both/trắng/VNL_4354.JPG"
+              src="/images/both/trắng/VNL_4354_nobg.png"
               alt="Ảnh cưới 2"
-              style={{ width: '100%', height: '122px', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }} // Căn lề đứng 15% để tránh cắt mặt
+              style={{ width: '100%', height: 'auto', maxHeight: '165px', objectFit: 'contain', display: 'block' }}
             />
           </motion.div>
         </div>
 
-        {/* Lịch sự kiện (2 cột kèm tim nhỏ ở giữa) */}
+        {/* Lịch sự kiện (Chỉ có Hôn lễ ở chính giữa theo yêu cầu của bạn) */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', zIndex: 3 }}>
-          <div style={{ color: 'var(--color-gold)', fontSize: '0.9rem', marginBottom: '8px' }}>
+          <div style={{ color: 'var(--color-gold)', fontSize: '0.9rem', marginBottom: '4px' }}>
             ♥
           </div>
 
-          <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
-            {/* Cột Trái: Tiệc tối */}
-            <div style={{ flex: 1, textAlign: 'center' }}>
-              <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--color-gold)', marginBottom: '3px' }}>
-                <WineGlassesLineArt style={{ width: '32px', height: '20px' }} />
-              </div>
-              <span style={{ fontSize: '0.68rem', letterSpacing: '0.12em', color: 'var(--color-blue-gray)', fontWeight: 600, display: 'block' }}>
-                TIỆC TỐI
-              </span>
-              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: 'var(--color-gold)', fontWeight: 500, display: 'block', margin: '2px 0' }}>
-                17h00
-              </span>
-              <span style={{ fontSize: '0.68rem', color: 'var(--color-dark)', fontWeight: 600, display: 'block' }}>
-                07/08/2026
-              </span>
+          <div style={{ textAlign: 'center', width: '100%' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--color-gold)', marginBottom: '3px' }}>
+              <RingsLineArt style={{ width: '36px', height: '22px' }} />
             </div>
-
-            {/* Vạch chia đứng ở giữa */}
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '50px', justifyContent: 'center' }}>
-              <div style={{ width: '1px', height: '18px', backgroundColor: 'rgba(201, 162, 87, 0.25)' }} />
-              <span style={{ color: 'var(--color-gold)', fontSize: '0.55rem', margin: '1px 0' }}>♥</span>
-              <div style={{ width: '1px', height: '18px', backgroundColor: 'rgba(201, 162, 87, 0.25)' }} />
-            </div>
-
-            {/* Cột Phải: Hôn Lễ */}
-            <div style={{ flex: 1, textAlign: 'center' }}>
-              <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--color-gold)', marginBottom: '3px' }}>
-                <RingsLineArt style={{ width: '32px', height: '20px' }} />
-              </div>
-              <span style={{ fontSize: '0.68rem', letterSpacing: '0.12em', color: 'var(--color-blue-gray)', fontWeight: 600, display: 'block' }}>
-                HÔN LỄ
-              </span>
-              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: 'var(--color-gold)', fontWeight: 500, display: 'block', margin: '2px 0' }}>
-                11h00
-              </span>
-              <span style={{ fontSize: '0.68rem', color: 'var(--color-dark)', fontWeight: 600, display: 'block' }}>
-                08/08/2026
-              </span>
-            </div>
+            <span style={{ fontSize: '0.7rem', letterSpacing: '0.15em', color: 'var(--color-blue-gray)', fontWeight: 600, display: 'block' }}>
+              HÔN LỄ
+            </span>
+            <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: 'var(--color-gold)', fontWeight: 500, display: 'block', margin: '2px 0' }}>
+              11h00
+            </span>
+            <span style={{ fontSize: '0.72rem', color: 'var(--color-dark)', fontWeight: 600, display: 'block' }}>
+              NGÀY 08/08/2026
+            </span>
           </div>
         </div>
 

@@ -89,7 +89,7 @@ function App() {
       */}
       <audio
         ref={audioRef}
-        src={musicSrc}
+        src={`${musicSrc}?v=2`}
         loop
         preload="auto"
         onError={handleAudioError}
