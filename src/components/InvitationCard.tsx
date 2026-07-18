@@ -178,7 +178,7 @@ export const InvitationCard: React.FC = () => {
           </p>
         </div>
 
-        {/* Cặp ảnh Polaroid dán băng dính nghiêng nghệ thuật (Phóng to hơn và căn mặt hoàn hảo) */}
+        {/* Cặp ảnh Polaroid dán băng dính nghiêng nghệ thuật (Thay thế bằng 2 ảnh VNL_3941 và VNL_4354 to hơn và căn chỉnh hoàn hảo) */}
         <div
           style={{
             display: 'flex',
@@ -186,18 +186,18 @@ export const InvitationCard: React.FC = () => {
             gap: '10px',
             width: '100%',
             position: 'relative',
-            height: '160px',
+            height: '170px', // Tăng nhẹ chiều cao để ảnh hiển thị to hơn rõ nét hơn
             alignItems: 'center',
             zIndex: 3
           }}
         >
-          {/* Polaroid 1 (Nghiêng trái) */}
+          {/* Polaroid 1 (Nghiêng trái - VNL_3941) */}
           <motion.div
             whileHover={{ scale: 1.06, rotate: 0, zIndex: 10 }}
             style={{
-              width: '125px',
+              width: '132px', // Tăng chiều rộng để ảnh to rõ hơn
               backgroundColor: '#fff',
-              padding: '6px 6px 20px 6px',
+              padding: '6px 6px 22px 6px',
               boxShadow: '0 6px 15px rgba(40, 37, 33, 0.1)',
               border: '1px solid rgba(0,0,0,0.04)',
               transform: 'rotate(-3deg) translateY(2px)',
@@ -220,19 +220,19 @@ export const InvitationCard: React.FC = () => {
               }}
             />
             <img
-              src="/images/both/VNL_3115.JPG"
+              src="/images/both/trắng/VNL_3941.JPG"
               alt="Ảnh cưới 1"
-              style={{ width: '100%', height: '115px', objectFit: 'cover', objectPosition: 'center 12%', display: 'block' }}
+              style={{ width: '100%', height: '122px', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }} // Căn lề đứng 15% để tránh cắt mặt
             />
           </motion.div>
 
-          {/* Polaroid 2 (Nghiêng phải) */}
+          {/* Polaroid 2 (Nghiêng phải - VNL_4354) */}
           <motion.div
             whileHover={{ scale: 1.06, rotate: 0, zIndex: 10 }}
             style={{
-              width: '125px',
+              width: '132px', // Tăng chiều rộng để ảnh to rõ hơn
               backgroundColor: '#fff',
-              padding: '6px 6px 20px 6px',
+              padding: '6px 6px 22px 6px',
               boxShadow: '0 6px 15px rgba(40, 37, 33, 0.1)',
               border: '1px solid rgba(0,0,0,0.04)',
               transform: 'rotate(3deg) translateY(-2px)',
@@ -255,9 +255,9 @@ export const InvitationCard: React.FC = () => {
               }}
             />
             <img
-              src="/images/both/VNL_3116.JPG"
+              src="/images/both/trắng/VNL_4354.JPG"
               alt="Ảnh cưới 2"
-              style={{ width: '100%', height: '115px', objectFit: 'cover', objectPosition: 'center 12%', display: 'block' }}
+              style={{ width: '100%', height: '122px', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }} // Căn lề đứng 15% để tránh cắt mặt
             />
           </motion.div>
         </div>
