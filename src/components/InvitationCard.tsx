@@ -52,7 +52,7 @@ export const InvitationCard: React.FC = () => {
           border: '1.2px solid rgba(201, 162, 87, 0.22)',
           borderRadius: '10px',
           boxShadow: '0 10px 30px rgba(40, 37, 33, 0.08)',
-          padding: '1.5vh 16px 1vh 16px', // Giảm padding dọc để giải phóng không gian tránh che khuất chữ dưới cùng
+          padding: '1.5vh 16px 1.5vh 16px', // Đồng bộ padding dọc cân đối trên dưới
           position: 'relative',
           boxSizing: 'border-box',
           display: 'flex',
@@ -383,17 +383,18 @@ export const InvitationCard: React.FC = () => {
             width: '100%',
             borderTop: '1px solid rgba(201, 162, 87, 0.12)',
             paddingTop: '12px',
+            paddingBottom: '10px', // Thêm khoảng đệm bottom để chữ và hình tim không bị sát viền dưới
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: '4px',
+            gap: '6px', // Tăng nhẹ khoảng cách để bố cục thoáng đãng hơn
             zIndex: 3
           }}
         >
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.02rem', fontStyle: 'italic', color: 'var(--color-gold)', margin: 0 }}>
             Nhớ đến chung vui cùng Nhật & Nga nhé 🥰
           </p>
-          <span style={{ color: 'var(--color-gold)', fontSize: '0.75rem', marginTop: '1px' }}>
+          <span style={{ color: 'var(--color-gold)', fontSize: '0.75rem' }}>
             ♡
           </span>
         </div>
