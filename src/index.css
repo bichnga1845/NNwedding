@@ -36,6 +36,7 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; /* Khóa cuộn tuyệt đối */
 }
 
 body {
@@ -49,7 +50,7 @@ body {
   background-attachment: fixed;
   background-size: cover;
   background-position: center;
-  overflow-x: hidden;
+  overflow: hidden; /* Khóa cuộn tuyệt đối */
   line-height: 1.6;
 }
 
