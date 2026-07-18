@@ -178,7 +178,7 @@ export const InvitationCard: React.FC = () => {
           </p>
         </div>
 
-        {/* Cặp ảnh Polaroid dán băng dính nghiêng nghệ thuật (Thay thế 2 ảnh cưới cận cảnh cực lãng mạn) */}
+        {/* Cặp ảnh Polaroid dán băng dính nghiêng nghệ thuật (Phóng to hơn và căn mặt hoàn hảo) */}
         <div
           style={{
             display: 'flex',
@@ -186,7 +186,7 @@ export const InvitationCard: React.FC = () => {
             gap: '10px',
             width: '100%',
             position: 'relative',
-            height: '145px',
+            height: '160px',
             alignItems: 'center',
             zIndex: 3
           }}
@@ -195,9 +195,9 @@ export const InvitationCard: React.FC = () => {
           <motion.div
             whileHover={{ scale: 1.06, rotate: 0, zIndex: 10 }}
             style={{
-              width: '108px',
+              width: '125px',
               backgroundColor: '#fff',
-              padding: '6px 6px 18px 6px',
+              padding: '6px 6px 20px 6px',
               boxShadow: '0 6px 15px rgba(40, 37, 33, 0.1)',
               border: '1px solid rgba(0,0,0,0.04)',
               transform: 'rotate(-3deg) translateY(2px)',
@@ -212,7 +212,7 @@ export const InvitationCard: React.FC = () => {
                 top: '-7px',
                 left: '50%',
                 transform: 'translateX(-50%) rotate(-12deg)',
-                width: '38px',
+                width: '42px',
                 height: '11px',
                 background: 'rgba(216, 210, 195, 0.45)',
                 borderLeft: '1px dashed rgba(0,0,0,0.05)',
@@ -220,9 +220,9 @@ export const InvitationCard: React.FC = () => {
               }}
             />
             <img
-              src="/images/both/VNL_3115.JPG" // Ảnh cưới cận cảnh nhìn nhau lãng mạn
+              src="/images/both/VNL_3115.JPG"
               alt="Ảnh cưới 1"
-              style={{ width: '100%', height: '100px', objectFit: 'cover', display: 'block' }}
+              style={{ width: '100%', height: '115px', objectFit: 'cover', objectPosition: 'center 12%', display: 'block' }}
             />
           </motion.div>
 
@@ -230,9 +230,9 @@ export const InvitationCard: React.FC = () => {
           <motion.div
             whileHover={{ scale: 1.06, rotate: 0, zIndex: 10 }}
             style={{
-              width: '108px',
+              width: '125px',
               backgroundColor: '#fff',
-              padding: '6px 6px 18px 6px',
+              padding: '6px 6px 20px 6px',
               boxShadow: '0 6px 15px rgba(40, 37, 33, 0.1)',
               border: '1px solid rgba(0,0,0,0.04)',
               transform: 'rotate(3deg) translateY(-2px)',
@@ -247,7 +247,7 @@ export const InvitationCard: React.FC = () => {
                 top: '-7px',
                 left: '50%',
                 transform: 'translateX(-50%) rotate(8deg)',
-                width: '38px',
+                width: '42px',
                 height: '11px',
                 background: 'rgba(216, 210, 195, 0.45)',
                 borderLeft: '1px dashed rgba(0,0,0,0.05)',
@@ -255,9 +255,9 @@ export const InvitationCard: React.FC = () => {
               }}
             />
             <img
-              src="/images/both/VNL_3116.JPG" // Ảnh cưới cận cảnh cười rạng rỡ
+              src="/images/both/VNL_3116.JPG"
               alt="Ảnh cưới 2"
-              style={{ width: '100%', height: '100px', objectFit: 'cover', display: 'block' }}
+              style={{ width: '100%', height: '115px', objectFit: 'cover', objectPosition: 'center 12%', display: 'block' }}
             />
           </motion.div>
         </div>

@@ -67,5 +67,5 @@ export const weddingData = {
     couple: "/images/couple.jpg"
   },
 
-  music: "/audio/nhac.mp4"
+  music: "/audio/nhac.mp3"
 };

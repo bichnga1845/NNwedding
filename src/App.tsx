@@ -8,34 +8,31 @@ import { weddingData } from './data/wedding';
 function App() {
   const [isOpened, setIsOpened] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
-  const [musicSrc, setMusicSrc] = useState(weddingData.music); // "/audio/nhac.mp4"
+  const [musicSrc, setMusicSrc] = useState(weddingData.music); // "/audio/nhac.mp3"
   
   // Dùng ref để theo dõi trạng thái nhạc đồng bộ tức thời trong các callback bất đồng bộ
   const isMusicPlayingRef = useRef(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const setPlayingState = (playing: boolean) => {
     setIsMusicPlaying(playing);
     isMusicPlayingRef.current = playing;
   };
 
-  // Đồng bộ phát tiếp khi đổi nguồn (ví dụ khi bị lỗi codec tự động chuyển sang tệp fallback)
+  // Đồng bộ phát tiếp khi đổi nguồn (ví dụ khi bị lỗi tự động chuyển sang tệp fallback)
   useEffect(() => {
-    if (videoRef.current && isMusicPlaying) {
-      videoRef.current.load();
-      videoRef.current.play().catch((err) => {
+    if (audioRef.current && isMusicPlaying) {
+      audioRef.current.load();
+      audioRef.current.play().catch((err) => {
         console.warn("Lỗi phát tệp nhạc dự phòng:", err);
       });
     }
   }, [musicSrc]);
 
-  // Xử lý khi nạp file nhạc bị lỗi codec hoặc 404
-  const handleVideoError = () => {
-    if (musicSrc === '/audio/nhac.mp4') {
-      console.warn("Lỗi tải tệp nhạc chính nhac.mp4. Thử fallback sang nhac.mp3...");
-      setMusicSrc('/audio/nhac.mp3');
-    } else if (musicSrc === '/audio/nhac.mp3') {
-      console.warn("Lỗi tải tệp nhac.mp3. Thử fallback sang wedding-music.mp3...");
+  // Xử lý khi nạp file nhạc bị lỗi
+  const handleAudioError = () => {
+    if (musicSrc === '/audio/nhac.mp3') {
+      console.warn("Lỗi tải tệp nhạc chính nhac.mp3. Thử fallback sang wedding-music.mp3...");
       setMusicSrc('/audio/wedding-music.mp3');
     } else {
       console.warn("Tất cả các nguồn nhạc nền đều không tải được.");
@@ -49,8 +46,8 @@ function App() {
     setPlayingState(true); // Đánh dấu là nhạc đã kích hoạt phát
     if (isMuted) return;
 
-    if (videoRef.current) {
-      videoRef.current.play()
+    if (audioRef.current) {
+      audioRef.current.play()
         .then(() => {
           setPlayingState(true);
         })
@@ -64,14 +61,14 @@ function App() {
 
   // Bật/tắt nhạc bằng nút nổi CD
   const handleToggleMusic = () => {
-    if (!videoRef.current) return;
+    if (!audioRef.current) return;
 
     if (isMusicPlaying) {
-      videoRef.current.pause();
+      audioRef.current.pause();
       setPlayingState(false);
       sessionStorage.setItem('music_muted', 'true');
     } else {
-      videoRef.current.play()
+      audioRef.current.play()
         .then(() => {
           setPlayingState(true);
           sessionStorage.setItem('music_muted', 'false');
@@ -86,30 +83,16 @@ function App() {
   return (
     <div className="main-container">
       {/* 
-        Phần tử video ẩn dùng để nạp nhạc nền MP4.
-        Yêu cầu quan trọng của iOS Safari:
-        - Phải có playsInline và kích thước thực tế lớn hơn 0 (ví dụ 320x180) và nằm trong viewport hoạt động.
-        - Không dùng display: none (sẽ bị Safari ngắt phát để tiết kiệm năng lượng).
-        - Ta đưa video về vị trí chính giữa màn hình (fixed), thu nhỏ cực đại bằng opacity, đặt z-index dưới cùng và vô hiệu hóa tương tác click.
+        Phần tử Audio ẩn dùng để nạp nhạc nền MP3 chất lượng cao.
+        Với tệp MP3 chuẩn hóa, iOS Safari và tất cả các trình duyệt di động (bao gồm Messenger/Zalo)
+        đều được hỗ trợ giải mã phần cứng bản địa, phát lập tức qua sự kiện click.
       */}
-      <video
-        ref={videoRef}
+      <audio
+        ref={audioRef}
         src={musicSrc}
         loop
-        playsInline
         preload="auto"
-        onError={handleVideoError}
-        style={{
-          position: 'fixed',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '320px',
-          height: '180px',
-          opacity: 0.001,
-          zIndex: -9999,
-          pointerEvents: 'none'
-        }}
+        onError={handleAudioError}
       />
 
       {/* Hiệu ứng cánh hoa bay chậm rãi trên trang thiệp chính */}
