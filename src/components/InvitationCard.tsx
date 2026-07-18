@@ -49,44 +49,61 @@ export const InvitationCard: React.FC = () => {
         justifyContent: 'center',
         alignItems: 'center',
         width: '100%',
-        height: '100dvh', // Chiều cao tối ưu trên di động tránh thanh địa chỉ trình duyệt
+        height: '100dvh', // Chiều cao tối ưu di động tránh thanh địa chỉ
         padding: '12px 10px',
         boxSizing: 'border-box',
         backgroundColor: 'transparent',
-        overflow: 'hidden' // Khóa cuộn tuyệt đối trên toàn trang
+        overflow: 'hidden'
       }}
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
+        className="gold-foil-card" // Tích hợp lớp lướt ánh kim vàng sang trọng
         style={{
           width: '100%',
-          maxWidth: '390px', // Đặt vừa khít màn hình rộng của điện thoại (360-430px)
-          height: '100%', // Đạt tối đa chiều cao khung màn hình
-          maxHeight: '680px', // Khóa giới hạn chiều cao tối đa của thiệp
+          maxWidth: '390px',
+          height: '100%',
+          maxHeight: '680px',
           backgroundColor: 'var(--color-cream)',
           border: '1.2px solid rgba(201, 162, 87, 0.22)',
           borderRadius: '10px',
           boxShadow: '0 10px 30px rgba(40, 37, 33, 0.08)',
-          padding: '2.5vh 20px 2vh 20px', // Khoảng đệm dọc co giãn theo chiều cao màn hình di động
+          padding: '2.5vh 20px 2vh 20px',
           position: 'relative',
           boxSizing: 'border-box',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'space-between', // Phân bổ khoảng cách đều đặn dọc theo thiệp
+          justifyContent: 'space-between',
           overflow: 'hidden'
         }}
       >
+        {/* Óng ánh hạt bụi vàng (12 hạt bay ngẫu nhiên lên trên cực kỳ tinh tế) */}
+        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'hidden', zIndex: 1 }}>
+          <div className="gold-sparkle" style={{ left: '8%', width: '4px', height: '4px', animationDelay: '0s', animationDuration: '6s' }} />
+          <div className="gold-sparkle" style={{ left: '22%', width: '3px', height: '3px', animationDelay: '1.5s', animationDuration: '5s' }} />
+          <div className="gold-sparkle" style={{ left: '38%', width: '5px', height: '5px', animationDelay: '3s', animationDuration: '7s' }} />
+          <div className="gold-sparkle" style={{ left: '52%', width: '3px', height: '3px', animationDelay: '0.8s', animationDuration: '4s' }} />
+          <div className="gold-sparkle" style={{ left: '68%', width: '4px', height: '4px', animationDelay: '2.2s', animationDuration: '6.5s' }} />
+          <div className="gold-sparkle" style={{ left: '82%', width: '5px', height: '5px', animationDelay: '4.1s', animationDuration: '5.5s' }} />
+          <div className="gold-sparkle" style={{ left: '16%', width: '3px', height: '3px', animationDelay: '5s', animationDuration: '6s' }} />
+          <div className="gold-sparkle" style={{ left: '34%', width: '4px', height: '4px', animationDelay: '1.1s', animationDuration: '4.5s' }} />
+          <div className="gold-sparkle" style={{ left: '46%', width: '3px', height: '3px', animationDelay: '2.7s', animationDuration: '5.2s' }} />
+          <div className="gold-sparkle" style={{ left: '62%', width: '5px', height: '5px', animationDelay: '3.6s', animationDuration: '6.2s' }} />
+          <div className="gold-sparkle" style={{ left: '76%', width: '3px', height: '3px', animationDelay: '1.9s', animationDuration: '4.8s' }} />
+          <div className="gold-sparkle" style={{ left: '90%', width: '4px', height: '4px', animationDelay: '0.3s', animationDuration: '5.8s' }} />
+        </div>
+
         {/* Nút hoa văn góc mờ nhẹ */}
-        <div className="corner-border corner-top-left" style={{ width: '12px', height: '12px' }} />
-        <div className="corner-border corner-top-right" style={{ width: '12px', height: '12px' }} />
-        <div className="corner-border corner-bottom-left" style={{ width: '12px', height: '12px' }} />
-        <div className="corner-border corner-bottom-right" style={{ width: '12px', height: '12px' }} />
+        <div className="corner-border corner-top-left" style={{ width: '12px', height: '12px', zIndex: 3 }} />
+        <div className="corner-border corner-top-right" style={{ width: '12px', height: '12px', zIndex: 3 }} />
+        <div className="corner-border corner-bottom-left" style={{ width: '12px', height: '12px', zIndex: 3 }} />
+        <div className="corner-border corner-bottom-right" style={{ width: '12px', height: '12px', zIndex: 3 }} />
 
         {/* Tiêu đề thiệp */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', zIndex: 3 }}>
           <span
             style={{
               fontSize: '0.72rem',
@@ -102,7 +119,7 @@ export const InvitationCard: React.FC = () => {
           <h1
             style={{
               fontFamily: 'var(--font-script)',
-              fontSize: 'clamp(2.3rem, 7.5vh, 2.9rem)', // Chữ tự co giãn theo chiều dọc điện thoại
+              fontSize: 'clamp(2.3rem, 7.5vh, 2.9rem)',
               color: 'var(--color-gold)',
               lineHeight: 0.9,
               margin: '2px 0 10px 0',
@@ -132,7 +149,7 @@ export const InvitationCard: React.FC = () => {
         </div>
 
         {/* Lời ngỏ mời cưới vui nhộn */}
-        <div style={{ textAlign: 'center', padding: '0 5px', width: '100%' }}>
+        <div style={{ textAlign: 'center', padding: '0 5px', width: '100%', zIndex: 3 }}>
           <p style={{ fontSize: '0.8rem', color: 'var(--color-dark)', margin: '0 0 4px 0', fontFamily: 'var(--font-sans)', lineHeight: 1.4 }}>
             Sau nhiều năm cân nhắc và đắn đo,
           </p>
@@ -161,7 +178,7 @@ export const InvitationCard: React.FC = () => {
           </p>
         </div>
 
-        {/* Cặp ảnh Polaroid dán băng dính thu nhỏ hơn để khớp khung hình */}
+        {/* Cặp ảnh Polaroid dán băng dính nghiêng nghệ thuật (Thay thế 2 ảnh cưới cận cảnh cực lãng mạn) */}
         <div
           style={{
             display: 'flex',
@@ -169,15 +186,16 @@ export const InvitationCard: React.FC = () => {
             gap: '10px',
             width: '100%',
             position: 'relative',
-            height: '145px', // Giảm chiều cao khung ảnh
-            alignItems: 'center'
+            height: '145px',
+            alignItems: 'center',
+            zIndex: 3
           }}
         >
-          {/* Polaroid 1 */}
+          {/* Polaroid 1 (Nghiêng trái) */}
           <motion.div
-            whileHover={{ scale: 1.05, rotate: 0, zIndex: 10 }}
+            whileHover={{ scale: 1.06, rotate: 0, zIndex: 10 }}
             style={{
-              width: '108px', // Giảm bề rộng ảnh polaroid
+              width: '108px',
               backgroundColor: '#fff',
               padding: '6px 6px 18px 6px',
               boxShadow: '0 6px 15px rgba(40, 37, 33, 0.1)',
@@ -196,21 +214,21 @@ export const InvitationCard: React.FC = () => {
                 transform: 'translateX(-50%) rotate(-12deg)',
                 width: '38px',
                 height: '11px',
-                background: 'rgba(216, 210, 195, 0.4)',
+                background: 'rgba(216, 210, 195, 0.45)',
                 borderLeft: '1px dashed rgba(0,0,0,0.05)',
                 borderRight: '1px dashed rgba(0,0,0,0.05)'
               }}
             />
             <img
-              src="/images/both/VNL_3109.JPG"
+              src="/images/both/VNL_3115.JPG" // Ảnh cưới cận cảnh nhìn nhau lãng mạn
               alt="Ảnh cưới 1"
               style={{ width: '100%', height: '100px', objectFit: 'cover', display: 'block' }}
             />
           </motion.div>
 
-          {/* Polaroid 2 */}
+          {/* Polaroid 2 (Nghiêng phải) */}
           <motion.div
-            whileHover={{ scale: 1.05, rotate: 0, zIndex: 10 }}
+            whileHover={{ scale: 1.06, rotate: 0, zIndex: 10 }}
             style={{
               width: '108px',
               backgroundColor: '#fff',
@@ -231,13 +249,13 @@ export const InvitationCard: React.FC = () => {
                 transform: 'translateX(-50%) rotate(8deg)',
                 width: '38px',
                 height: '11px',
-                background: 'rgba(216, 210, 195, 0.4)',
+                background: 'rgba(216, 210, 195, 0.45)',
                 borderLeft: '1px dashed rgba(0,0,0,0.05)',
                 borderRight: '1px dashed rgba(0,0,0,0.05)'
               }}
             />
             <img
-              src="/images/both/VNL_3110.JPG"
+              src="/images/both/VNL_3116.JPG" // Ảnh cưới cận cảnh cười rạng rỡ
               alt="Ảnh cưới 2"
               style={{ width: '100%', height: '100px', objectFit: 'cover', display: 'block' }}
             />
@@ -245,7 +263,7 @@ export const InvitationCard: React.FC = () => {
         </div>
 
         {/* Lịch sự kiện (2 cột kèm tim nhỏ ở giữa) */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', zIndex: 3 }}>
           <div style={{ color: 'var(--color-gold)', fontSize: '0.9rem', marginBottom: '8px' }}>
             ♥
           </div>
@@ -293,7 +311,7 @@ export const InvitationCard: React.FC = () => {
         </div>
 
         {/* Địa điểm cưới */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', width: '100%', gap: '4px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', width: '100%', gap: '4px', zIndex: 3 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--color-gold)' }}>
             <span style={{ fontSize: '0.85rem' }}>📍</span>
             <span style={{ fontFamily: 'var(--font-serif)', fontSize: '0.95rem', fontStyle: 'italic', color: 'var(--color-gold)', fontWeight: 500 }}>
@@ -304,12 +322,12 @@ export const InvitationCard: React.FC = () => {
             TƯ GIA NHÀ TRAI
           </h3>
           <p style={{ fontSize: '0.75rem', color: 'var(--color-blue-gray)', fontStyle: 'italic', margin: '0 0 6px 0', padding: '0 5px', lineHeight: 1.3 }}>
-            (Buôn Krái, Xã Ea Hiao, Huyện Ea H'leo, Đắk Lắk)
+            (Buôn Krai, Xã Eahiao, Tỉnh Đăk Lăk)
           </p>
 
-          {/* Nút chỉ đường Google Maps nhỏ gọn */}
+          {/* Nút chỉ đường Google Maps dẫn trực tiếp tới link bản đồ của người dùng */}
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Buôn+Krái+Ea+Hiao+Ea+Hleo+Đắk+Lắk"
+            href="https://maps.app.goo.gl/bRKzLm6PxcDsKZxa9?g_st=ic"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -356,7 +374,8 @@ export const InvitationCard: React.FC = () => {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: '4px'
+            gap: '4px',
+            zIndex: 3
           }}
         >
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.02rem', fontStyle: 'italic', color: 'var(--color-gold)', margin: 0 }}>

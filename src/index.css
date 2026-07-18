@@ -578,6 +578,65 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Hiệu ứng hạt bụi vàng óng ánh (Gold Sparkles) */
+@keyframes float-sparkle {
+  0% {
+    transform: translateY(100%) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-130px) scale(0.6) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.gold-sparkle {
+  position: absolute;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float-sparkle 6s infinite ease-in-out;
+  box-shadow: 0 0 5px var(--color-gold);
+  z-index: 1;
+}
+
+/* Ánh kim vàng quét qua thiệp (Gold Foil Sweep) */
+@keyframes gold-foil-sweep {
+  0% {
+    left: -150%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+.gold-foil-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-foil-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 223, 137, 0.22),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: gold-foil-sweep 8s infinite linear;
+  pointer-events: none;
+  z-index: 2;
+}
+
 
 
 
