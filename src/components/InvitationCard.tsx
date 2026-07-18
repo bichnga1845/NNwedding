@@ -163,70 +163,141 @@ export const InvitationCard: React.FC = () => {
           </p>
         </div>
 
-        {/* Khung ảnh cô dâu chú rể đã tách nền nghệ thuật nổi bật */}
+        {/* Cụm 3 ảnh cưới Polaroid xếp hình quạt nghệ thuật (Không tách nền) */}
         <div
           style={{
             display: 'flex',
             justifyContent: 'center',
-            alignItems: 'flex-end',
+            gap: '8px',
             width: '100%',
             position: 'relative',
-            height: '175px', // Tăng kích thước ảnh để nhìn siêu rõ nét
+            height: '155px', // Thiết kế chiều cao vừa vặn cho 3 ảnh nằm trọn
+            alignItems: 'flex-end',
             zIndex: 3,
             marginBottom: '4px'
           }}
         >
-          {/* Vòng nguyệt quế / vòng tròn chìm phía sau các ảnh tách nền tạo tính nghệ thuật */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: '15px',
-              width: '135px',
-              height: '135px',
-              borderRadius: '50%',
-              border: '1.2px dashed rgba(201, 162, 87, 0.25)',
-              backgroundColor: 'rgba(201, 162, 87, 0.015)',
-              zIndex: 1
-            }}
-          />
-
-          {/* Ảnh tách nền 1 (VNL_3941 - Bên Trái) */}
+          {/* Polaroid 1 (Bên Trái - Chú rể VNL_3089.JPG) */}
           <motion.div
-            whileHover={{ scale: 1.05, y: -4 }}
-            transition={{ duration: 0.3 }}
+            whileHover={{ scale: 1.08, rotate: 0, zIndex: 10 }}
             style={{
-              width: '135px', // To đẹp rõ nét
-              zIndex: 2,
-              transform: 'translateX(12px)',
-              filter: 'drop-shadow(0 8px 16px rgba(40, 37, 33, 0.14))',
+              width: '92px',
+              backgroundColor: '#fff',
+              padding: '5px 5px 15px 5px',
+              boxShadow: '0 4px 12px rgba(40, 37, 33, 0.1)',
+              border: '1px solid rgba(0,0,0,0.04)',
+              transform: 'rotate(-6deg) translateY(4px)',
+              transition: 'transform 0.3s ease, z-index 0.3s ease',
+              position: 'relative',
               cursor: 'pointer'
             }}
           >
+            <div
+              style={{
+                position: 'absolute',
+                top: '-6px',
+                left: '50%',
+                transform: 'translateX(-50%) rotate(-15deg)',
+                width: '32px',
+                height: '10px',
+                background: 'rgba(216, 210, 195, 0.45)',
+                borderLeft: '1px dashed rgba(0,0,0,0.05)',
+                borderRight: '1px dashed rgba(0,0,0,0.05)'
+              }}
+            />
             <img
-              src="/images/both/trắng/VNL_3941_nobg.png"
-              alt="Ảnh cưới 1"
-              style={{ width: '100%', height: 'auto', maxHeight: '165px', objectFit: 'contain', display: 'block' }}
+              src="/images/chú rể/VNL_3089.JPG"
+              alt="Groom"
+              style={{ width: '100%', height: '85px', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }}
             />
           </motion.div>
 
-          {/* Ảnh tách nền 2 (VNL_4354 - Bên Phải) */}
+          {/* Polaroid 2 (Ở Giữa - Cặp đôi VNL_4344.JPG) */}
           <motion.div
-            whileHover={{ scale: 1.05, y: -4 }}
-            transition={{ duration: 0.3 }}
+            whileHover={{ scale: 1.08, rotate: 0, zIndex: 10 }}
             style={{
-              width: '135px', // To đẹp rõ nét
-              zIndex: 3,
-              transform: 'translateX(-12px)',
-              filter: 'drop-shadow(0 8px 16px rgba(40, 37, 33, 0.14))',
+              width: '98px',
+              backgroundColor: '#fff',
+              padding: '5px 5px 15px 5px',
+              boxShadow: '0 5px 14px rgba(40, 37, 33, 0.12)',
+              border: '1px solid rgba(0,0,0,0.04)',
+              transform: 'translateY(-2px) rotate(0deg)',
+              transition: 'transform 0.3s ease, z-index 0.3s ease',
+              position: 'relative',
+              cursor: 'pointer',
+              zIndex: 2
+            }}
+          >
+            <div
+              style={{
+                position: 'absolute',
+                top: '-6px',
+                left: '50%',
+                transform: 'translateX(-50%) rotate(2deg)',
+                width: '34px',
+                height: '10px',
+                background: 'rgba(216, 210, 195, 0.45)',
+                borderLeft: '1px dashed rgba(0,0,0,0.05)',
+                borderRight: '1px dashed rgba(0,0,0,0.05)'
+              }}
+            />
+            <img
+              src="/images/both/trắng/VNL_4344.JPG"
+              alt="Couple"
+              style={{ width: '100%', height: '90px', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }}
+            />
+          </motion.div>
+
+          {/* Polaroid 3 (Bên Phải - Cô dâu VNL_3792.JPG) */}
+          <motion.div
+            whileHover={{ scale: 1.08, rotate: 0, zIndex: 10 }}
+            style={{
+              width: '92px',
+              backgroundColor: '#fff',
+              padding: '5px 5px 15px 5px',
+              boxShadow: '0 4px 12px rgba(40, 37, 33, 0.1)',
+              border: '1px solid rgba(0,0,0,0.04)',
+              transform: 'rotate(6deg) translateY(4px)',
+              transition: 'transform 0.3s ease, z-index 0.3s ease',
+              position: 'relative',
               cursor: 'pointer'
             }}
           >
+            <div
+              style={{
+                position: 'absolute',
+                top: '-6px',
+                left: '50%',
+                transform: 'translateX(-50%) rotate(12deg)',
+                width: '32px',
+                height: '10px',
+                background: 'rgba(216, 210, 195, 0.45)',
+                borderLeft: '1px dashed rgba(0,0,0,0.05)',
+                borderRight: '1px dashed rgba(0,0,0,0.05)'
+              }}
+            />
             <img
-              src="/images/both/trắng/VNL_4354_nobg.png"
-              alt="Ảnh cưới 2"
-              style={{ width: '100%', height: 'auto', maxHeight: '165px', objectFit: 'contain', display: 'block' }}
+              src="/images/cô dâu/VNL_3792.JPG"
+              alt="Bride"
+              style={{ width: '100%', height: '85px', objectFit: 'cover', objectPosition: 'center 15%', display: 'block' }}
             />
           </motion.div>
+        </div>
+
+        {/* Tên cô dâu và chú rể viết hoa vàng kim */}
+        <div style={{ textAlign: 'center', margin: '4px 0 8px 0', zIndex: 3 }}>
+          <h2
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: '1.2rem',
+              color: 'var(--color-gold)',
+              fontWeight: 600,
+              letterSpacing: '1.5px',
+              textTransform: 'uppercase'
+            }}
+          >
+            Văn Nhật — Quỳnh Nga
+          </h2>
         </div>
 
         {/* Lịch sự kiện (Chỉ có Hôn lễ ở chính giữa theo yêu cầu của bạn) */}
